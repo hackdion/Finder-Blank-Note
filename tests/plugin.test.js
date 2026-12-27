@@ -85,9 +85,26 @@ test("one file action, no duplicate on folders, no overwrites during rapid click
     assert.deepEqual(calls.notices, []);
 });
 
-test("desktop without Finder uses the file menu alone", async () => {
-    const { plugin, items, sample, calls } = fixture("en", false);
-    assert.equal(plugin.protocol, undefined);
+for (const language of ["en", "zh-CN"]) {
+    test("other platforms register no menu or URI handler (" + language + ")", () => {
+        const { plugin, files, calls } = fixture(language, false);
+        assert.equal(plugin.menu, undefined);
+        assert.equal(plugin.protocol, undefined);
+        assert.equal(files.size, 0);
+        assert.equal(calls.notices.length, 1);
+        assert.match(calls.notices[0], /macOS/);
+    });
+}
+
+test("manifest declares desktop support and clearly states macOS only", () => {
+    assert.equal(manifest.isDesktopOnly, true);
+    assert.match(manifest.name, /macOS/);
+    assert.match(manifest.description, /macOS only/);
+    assert.equal(require("../versions.json")[manifest.version], manifest.minAppVersion);
+});
+
+test("English macOS file menu opens an English note", async () => {
+    const { items, sample, calls } = fixture("en");
     await items(sample)[0].click();
     assert.deepEqual(calls.opened, ["资料 #1/Untitled.md"]);
 });

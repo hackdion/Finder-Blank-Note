@@ -5,6 +5,14 @@ const label = () => isChinese() ? "新建 Markdown 文档" : "New Markdown docum
 
 module.exports = class FinderBlankNote extends Plugin {
     onload() {
+        // isDesktopOnly also includes Windows and Linux. Shared vaults may
+        // sync the enabled plugin to a different operating system.
+        if (!Platform.isMacOS) {
+            new Notice(isChinese()
+                ? "Finder Blank Note 仅支持 macOS。"
+                : "Finder Blank Note requires macOS.");
+            return;
+        }
         this.pending = Promise.resolve();
         this.registerEvent(this.app.workspace.on("file-menu", (menu, file) => {
             // The file explorer already provides New note on folders.
@@ -16,10 +24,8 @@ module.exports = class FinderBlankNote extends Plugin {
                     .onClick(() => this.run(() => this.createNote(parent, false)));
             });
         }));
-        if (Platform.isMacOS) {
-            this.registerObsidianProtocolHandler(this.manifest.id, data =>
-                this.run(() => this.fromFinder(data.request)));
-        }
+        this.registerObsidianProtocolHandler(this.manifest.id, data =>
+            this.run(() => this.fromFinder(data.request)));
     }
 
     run(action) {

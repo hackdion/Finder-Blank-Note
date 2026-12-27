@@ -1,6 +1,10 @@
-# Finder Blank Note
+# Finder Blank Note (macOS)
 
-在 Obsidian 桌面端，右键点击文件列表里的**任一文件**，选择 **新建 Markdown 文档**。插件在同一文件夹创建空白的 `未命名.md`，并在新标签页中打开。已有同名文件时依次使用 `未命名 2.md`、`未命名 3.md`。
+**仅支持 macOS 上的 Obsidian 桌面版。** Windows、Linux、iOS 和 Android 均不支持。若插件随库同步到其他桌面系统，1.0.1 起只提示系统不兼容，不会注册菜单或处理链接。
+
+**macOS only.** Requires Obsidian for Mac 1.14.4 or later. Windows, Linux, iOS and Android are unsupported.
+
+在 Mac 上打开 Obsidian，右键点击文件列表里的**任一文件**，选择 **新建 Markdown 文档**。插件在同一文件夹创建空白的 `未命名.md`，并在新标签页中打开。已有同名文件时依次使用 `未命名 2.md`、`未命名 3.md`。
 
 右键点击**文件夹**时，直接用 Obsidian 自带的「新建笔记」。插件不会在文件夹菜单里再加一个。
 
@@ -8,11 +12,11 @@
 
 1. 从 [GitHub Releases](https://github.com/hackdion/Finder-Blank-Note/releases/latest) 下载同一版本的 `main.js` 和 `manifest.json`。
 2. 将这两个文件放进目标库的 `.obsidian/plugins/finder-blank-note/`。
-3. 重新加载 Obsidian，在「设置 → 第三方插件」中启用 **Finder Blank Note**。需要桌面版 1.14.4 或更高版本。
+3. 重新加载 Obsidian，在「设置 → 第三方插件」中启用 **Finder Blank Note (macOS)**。需要 Mac 版 1.14.4 或更高版本。
 
 ## 在 macOS 访达中使用（可选）
 
-1. 从同一个版本下载 `Finder-Blank-Note-Quick-Action.zip`，解压后可用「自动操作」检查[脚本](macos/request.sh)。
+1. 下载[访达快速操作 ZIP](https://github.com/hackdion/Finder-Blank-Note/releases/download/1.0.0/Finder-Blank-Note-Quick-Action.zip)。此独立组件沿用 1.0.0 版，兼容 1.0.1。解压后可用「自动操作」检查[脚本](macos/request.sh)。
 2. 双击「新建 Markdown 文档.workflow」安装快速操作。也可以将它放入 `~/Library/Services/`。
 3. 在访达里右键点击库内的**单个文件夹**，选择「快速操作 → 新建 Markdown 文档」。创建后会在访达中选中新文件。按回车改名，双击用系统默认编辑器打开。
 
@@ -28,11 +32,11 @@
 
 ## English
 
-Right-click a **file** in the desktop file explorer and choose **New Markdown document**. The new note opens in a new tab beside the source file in the same folder. The default name is `Untitled.md`, followed by `Untitled 2.md`, and so on. On folders, use the built-in **New note** action.
+On macOS, right-click a **file** in the file explorer and choose **New Markdown document**. The new note opens in a new tab beside the source file in the same folder. The default name is `Untitled.md`, followed by `Untitled 2.md`, and so on. On folders, use the built-in **New note** action.
 
-For manual installation, copy `main.js` and `manifest.json` from the same [release](https://github.com/hackdion/Finder-Blank-Note/releases/latest) into `.obsidian/plugins/finder-blank-note/` in your vault. Reload the app and enable **Finder Blank Note** in **Settings → Community plugins**. Requires desktop version 1.14.4 or newer.
+For manual installation, copy `main.js` and `manifest.json` from the same [release](https://github.com/hackdion/Finder-Blank-Note/releases/latest) into `.obsidian/plugins/finder-blank-note/` in your vault. Reload the app and enable **Finder Blank Note (macOS)** in **Settings → Community plugins**.
 
-**Optional macOS integration.** Unzip the Quick Action from the release, review [the shell script](macos/request.sh), then install the workflow in `~/Library/Services/`. Open a vault with the default configuration folder and this plugin enabled. In Finder, right-click a single folder inside that vault and choose **Quick Actions → 新建 Markdown 文档**. Finder selects the new note. Remove the workflow to uninstall the service.
+**Optional Finder integration.** Unzip the [standalone Quick Action](https://github.com/hackdion/Finder-Blank-Note/releases/download/1.0.0/Finder-Blank-Note-Quick-Action.zip) (unchanged since 1.0.0), review [the shell script](macos/request.sh), then install the workflow in `~/Library/Services/`. Open a vault with the default configuration folder and this plugin enabled. In Finder, right-click a single folder inside that vault and choose **Quick Actions → 新建 Markdown 文档**. Finder selects the new note. Remove the workflow to uninstall the service.
 
 **Privacy.** No network calls, analytics, fees, account, automatic service installation or changes to file associations. The optional macOS workflow checks the selected folder and its ancestors for a vault and the plugin files. It writes the relative folder path to a short-lived file in the plugin directory, which your sync provider may replicate. Only the vault name and a one-time request ID are passed via a local URI. The plugin checks that the folder is in the vault, consumes the request and reveals the new file using Finder. It does not read note contents.
 
