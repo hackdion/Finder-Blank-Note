@@ -1,0 +1,9 @@
+{
+  "id": "finder-blank-note",
+  "name": "Finder Blank Note",
+  "version": "1.0.0",
+  "minAppVersion": "1.14.4",
+  "description": "Create a blank Markdown note beside a file in the file explorer or in a vault folder selected in macOS Finder.",
+  "author": "hackdion",
+  "isDesktopOnly": true
+}
